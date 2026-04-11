@@ -26,7 +26,7 @@
 
     <div class="hero-actions">
         <a href="{{ url_for('register') }}" class="btn-hero">Create free account</a>
-        <a href="#" class="btn-hero">See how it works</a>
+        <a href="#" class="btn-hero" id="videoModalTrigger">See how it works</a>
     </div>
 
     <div class="mock-dashboard">
@@ -105,4 +105,63 @@
     </div>
 </section>
 
+<!-- Video modal -->
+<div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-modal-overlay" id="videoModalOverlay"></div>
+    <div class="video-modal-dialog">
+        <button class="video-modal-close" id="videoModalClose" aria-label="Close">&times;</button>
+        <div class="video-modal-player">
+            <iframe
+                id="videoModalIframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                title="See how Spendly works"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var modal    = document.getElementById('videoModal');
+    var overlay  = document.getElementById('videoModalOverlay');
+    var closeBtn = document.getElementById('videoModalClose');
+    var iframe   = document.getElementById('videoModalIframe');
+    var trigger  = document.getElementById('videoModalTrigger');
+
+    function openModal() {
+        iframe.src = iframe.dataset.src;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        iframe.src = '';
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+            closeModal();
+        }
+    });
+}());
+</script>
 {% endblock %}
